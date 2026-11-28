@@ -577,7 +577,7 @@ const gifLoader = document.getElementById('gifLoader');
 const heroBg    = document.getElementById('heroBg');
 function freezeGif(){ try{ const c=document.createElement('canvas'); c.width=heroBg.naturalWidth; c.height=heroBg.naturalHeight; c.getContext('2d').drawImage(heroBg,0,0); heroBg.src=c.toDataURL('image/jpeg',.85); }catch(e){} }
 let _dl=false;
-function dismissLoader(){ if(_dl) return; _dl=true; gifLoader.classList.add('gone'); startReveal(); if(window.LITE && heroBg.naturalWidth) freezeGif(); }
+function dismissLoader(){ if(_dl) return; _dl=true; gifLoader.classList.add('gone'); startReveal(); }
 if(heroBg.complete){ dismissLoader(); }
 else { heroBg.addEventListener('load', dismissLoader); heroBg.addEventListener('error', dismissLoader); setTimeout(dismissLoader,3000); }
 
