@@ -23,7 +23,7 @@
 /* Lite mode: auto-on for weak PCs (4 cores or less, 4GB RAM or less, reduced-motion). Force with ?lite=1 or ?full=1 */
 (function(){
   var q=location.search;
-  var lite=/[?&]lite=1/.test(q)||(!/[?&]full=1/.test(q)&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)));
+  var lite=/[?&]lite=1/.test(q)||(!/[?&]full=1/.test(q)&&((navigator.connection&&navigator.connection.saveData)||(window.matchMedia&&matchMedia('(max-width: 768px)').matches)||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)));
   window.LITE=lite;
   if(lite) document.documentElement.classList.add('lite');
   else document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
@@ -780,6 +780,7 @@ window.addEventListener('scroll',()=>{
   let clk=0;
   let last3=0;
   (function animate(ts){
+    if(window.LITE) return;
     requestAnimationFrame(animate);
     if(document.hidden||ts-last3<33) return;
     last3=ts;
@@ -1090,6 +1091,21 @@ document.querySelectorAll('.cf .cg input,.cf .cg textarea').forEach(function(el)
     if(el.form.querySelector(':invalid')===el) el.focus();
   });
   el.addEventListener('input',function(){ m.textContent=''; el.removeAttribute('aria-invalid'); });
+});
+</script>
+<script>
+/* Switch to lite if this device can't keep up (skipped with ?full=1) */
+window.addEventListener('load',function(){
+  if(window.LITE||/[?&]full=1/.test(location.search)) return;
+  setTimeout(function(){
+    var n=0,start=null;
+    requestAnimationFrame(function tick(t){
+      if(document.hidden) return;
+      if(start===null) start=t; else n++;
+      if(t-start<3000) return requestAnimationFrame(tick);
+      if(n*1000/(t-start)<35){ window.LITE=true; document.documentElement.classList.add('lite'); }
+    });
+  },2000);
 });
 </script>
 </body>
