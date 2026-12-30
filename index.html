@@ -26,6 +26,7 @@
   var lite=/[?&]lite=1/.test(q)||(!/[?&]full=1/.test(q)&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)));
   window.LITE=lite;
   if(lite) document.documentElement.classList.add('lite');
+  else document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
   
 })();
 </script>
@@ -406,7 +407,7 @@
     *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
     [data-theme="dark"]{--gb:rgba(8,8,14,.82);}
     [data-theme="light"]{--gb:rgba(255,255,255,.86);}
-    #mglow,#threeCanvas,.scanlines{display:none!important;}
+    #mglow,.scanlines{display:none!important;}
   </style>
 <body>
 
@@ -725,7 +726,7 @@ window.addEventListener('scroll',()=>{
 
 /* ══ THREE.JS ══ */
 (function init3D(){
-  return; /* 3D layer off for speed */
+  if(window.LITE||typeof THREE==='undefined') return;
   const canvas=document.getElementById('threeCanvas');
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false});
   renderer.setPixelRatio(1);
