@@ -12,12 +12,13 @@
   <meta property="og:description" content="Fullstack Developer. Build → Break → Optimize." />
   <meta property="og:url" content="https://adarshm-portfolio.vercel.app" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
   <meta property="og:image" content="https://adarshm-portfolio.vercel.app/profile.jpg" />
   <link rel="icon" type="image/x-icon" href="profile.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
   <script>
 /* Lite mode: auto-on for weak PCs (4 cores or less, 4GB RAM or less, reduced-motion). Force with ?lite=1 or ?full=1 */
 (function(){
@@ -384,6 +385,22 @@
     html.lite *, html.lite *::before, html.lite *::after { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
     html.lite #mglow, html.lite #threeCanvas, html.lite #reactCanvas, html.lite .scanlines { display:none !important; }
     html.lite .sdot, html.lite .gif-ring { animation:none; }
+
+    /* polish: contrast, focus, greys, shadows, motion */
+    [data-theme="dark"]{--ts:rgba(240,240,245,.75);--mu:rgba(240,240,245,.62);--sh:0 24px 60px rgba(0,14,10,.7);}
+    [data-theme="light"]{--ac:#4f46e5;--ts:rgba(17,17,24,.75);--mu:rgba(17,17,24,.66);--sh:0 24px 60px rgba(60,48,20,.13);}
+    [data-theme="light"] .ptag,[data-theme="light"] .pdesc,[data-theme="light"] .purl,[data-theme="light"] .gttit{color:rgba(17,17,24,.68);}
+    [data-theme="light"] .cg input::placeholder,[data-theme="light"] .cg textarea::placeholder{color:rgba(17,17,24,.55);}
+    [data-theme="dark"] .cbtn{color:#04140d;}
+    body{font-variant-numeric:slashed-zero;}
+    .cbtn span{white-space:nowrap;}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:3px;}
+    .ferr{font-size:.8rem;color:#ff7b72;}
+    [data-theme="light"] .ferr{color:#b42318;}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto;}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+    }
   </style>
 <body>
 
@@ -1054,6 +1071,19 @@ document.querySelectorAll('.cbtn').forEach(btn => {
     if(tags) tags.innerHTML=sorted.map(([l])=>`<span class="ptag">${l}</span>`).join('');
   }catch{}
 })();
+</script>
+<script>
+document.querySelectorAll('.cf .cg input,.cf .cg textarea').forEach(function(el){
+  var m=document.createElement('div'); m.className='ferr'; m.id=el.name+'-err'; m.setAttribute('aria-live','polite');
+  el.after(m); el.setAttribute('aria-describedby',m.id); el.setAttribute('aria-label',el.name);
+  el.addEventListener('invalid',function(e){
+    e.preventDefault();
+    m.textContent=el.validity.valueMissing?'Please enter your '+el.name+'.':'That email looks incomplete. Try name@example.com.';
+    el.setAttribute('aria-invalid','true');
+    if(el.form.querySelector(':invalid')===el) el.focus();
+  });
+  el.addEventListener('input',function(){ m.textContent=''; el.removeAttribute('aria-invalid'); });
+});
 </script>
 </body>
 </html>
