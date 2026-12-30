@@ -26,7 +26,7 @@
   var lite=/[?&]lite=1/.test(q)||(!/[?&]full=1/.test(q)&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)));
   window.LITE=lite;
   if(lite) document.documentElement.classList.add('lite');
-  else document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+  
 })();
 </script>
 
@@ -401,6 +401,12 @@
       html{scroll-behavior:auto;}
       *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
     }
+
+    /* performance */
+    *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+    [data-theme="dark"]{--gb:rgba(8,8,14,.82);}
+    [data-theme="light"]{--gb:rgba(255,255,255,.86);}
+    #mglow,#threeCanvas,.scanlines{display:none!important;}
   </style>
 <body>
 
@@ -625,7 +631,7 @@ thBtn.addEventListener('click',()=>{
 const mglow=document.getElementById('mglow');
 let gx=-600,gy=-600,gtx=window.innerWidth/2,gty=window.innerHeight/2;
 window.addEventListener('mousemove',e=>{gtx=e.clientX;gty=e.clientY;});
-(function gl(){ if(window.LITE) return; gx+=(gtx-gx)*.18; gy+=(gty-gy)*.18; mglow.style.left=gx+'px'; mglow.style.top=gy+'px'; requestAnimationFrame(gl); })();
+(function gl(){ return; gx+=(gtx-gx)*.18; gy+=(gty-gy)*.18; mglow.style.left=gx+'px'; mglow.style.top=gy+'px'; requestAnimationFrame(gl); })();
 
 /* ══ MAGNETIC SKILL ICONS ══ */
 document.querySelectorAll('.sk-wrap').forEach(wrap=>{
@@ -719,7 +725,7 @@ window.addEventListener('scroll',()=>{
 
 /* ══ THREE.JS ══ */
 (function init3D(){
-  if(window.LITE||typeof THREE==='undefined') return;
+  return; /* 3D layer off for speed */
   const canvas=document.getElementById('threeCanvas');
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false});
   renderer.setPixelRatio(1);
